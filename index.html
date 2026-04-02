@@ -1,0 +1,65 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen Aura | Study Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</head>
+<body>
+
+    <div class="background-blobs"></div>
+
+    <div class="glass-app">
+         <title>Lumen Aura | Study Tracker</title>
+
+<header>
+    <h1>Lumen<span> Aura</span></h1>
+    <p id="currentDateDisplay"></p>
+</header>
+        <div class="timer-section">
+            <div class="timer-circle">
+                <div id="display">00:00:00</div>
+            </div>
+            <div class="main-controls">
+                <button id="startStopBtn" class="btn-primary">Start Session</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="dailyNote" placeholder="What are you crushing today?">
+        </div>
+
+        <section class="history-card">
+            <div class="history-header">
+                <h3>Activity Log</h3>
+                <input type="date" id="calendarPicker">
+            </div>
+            
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="label">Daily Total</span>
+                    <span id="dayTotal" class="value">00:00:00</span>
+                </div>
+            </div>
+
+            <ul id="logList"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+ :root {
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.5);
+    --accent: #f43f5e;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Background Creative Blobs */
+.background-blobs {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+.background-blobs::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: var(--primary);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: -50px; right: -50px;
+    opacity: 0.4;
+}
+
+.glass-app {
+    width: 90%;
+    max-width: 420px;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+ header h1 {
+    font-size: 2rem; /* Increase if the name is short like 'Aura' */
+    letter-spacing: -1.5px; /* Makes the name look more 'branded' and tight */
+    text-transform: uppercase; /* Optional: Makes it look more official/classy */
+}
+
+header h1 span {
+    color: var(--primary); /* This keeps the 'accent' color on part of the name */
+}
+/* Timer Circle Design */
+.timer-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.timer-circle {
+    width: 200px;
+    height: 200px;
+    border: 4px solid var(--glass-border);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px var(--primary-glow);
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+}
+
+#display {
+    font-size: 2.8rem;
+    font-weight: 700;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Buttons */
+.main-controls { display: flex; gap: 15px; }
+
+button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 20px -5px var(--primary-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-secondary {
+    background: var(--glass);
+    color: white;
+    border: 1px solid var(--glass-border);
+}
+
+/* Inputs */
+.input-group input {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+/* History List */
+.history-card {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#calendarPicker {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.stats-bar {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 15px;
+}
+
+.stat .value { color: var(--primary); font-weight: 700; margin-left: 10px; }
+
+ul { max-height: 200px; overflow-y: auto; }
+
+li {
+    background: var(--glass);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
